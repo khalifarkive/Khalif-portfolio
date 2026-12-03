@@ -31,6 +31,7 @@ body {
   color: var(--bone);
   font: 400 17px/1.65 var(--sans);
   padding-bottom: env(safe-area-inset-bottom, 0px);
+  overflow-x: clip;
 }
 
 a {
@@ -68,6 +69,7 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   height: var(--header-h);
 }
 
@@ -92,10 +94,10 @@ img {
 .site-nav {
   display: flex;
   align-items: center;
+  gap: 26px;
 }
 
 .site-nav a {
-  margin-left: 26px;
   text-decoration: none;
   color: var(--mute);
   font-size: 15px;
@@ -445,28 +447,84 @@ h2 {
 
 /* ---------- PHONES ---------- */
 @media (max-width: 800px) {
+  .wrap {
+    padding: 0 16px;
+  }
+
   .about {
     grid-template-columns: 1fr;
+    gap: 32px;
   }
 
   .page-section {
     padding: 64px 0;
   }
 
+  .site-nav {
+    gap: 14px;
+  }
+
   .site-nav a {
-    margin-left: 16px;
+    font-size: 14px;
+  }
+
+  .logo {
+    gap: 8px;
+    font-size: 19px;
+  }
+
+  .logo-mark {
+    height: 24px;
   }
 
   .slide {
-    padding: 8px 12px;
+    padding: 6px 8px;
   }
 
   .controls {
-    padding: 0 14px;
+    padding: 0 16px;
+  }
+
+  .count-group {
+    gap: 8px;
+  }
+
+  .count {
+    font-size: 17px;
+  }
+
+  .buttons {
+    gap: 6px;
+  }
+
+  .buttons button {
+    min-width: 40px;
+    height: 38px;
+    padding: 0 11px;
+    font-size: 14px;
   }
 
   .timer-state {
     display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .logo {
+    font-size: 17px;
+    gap: 6px;
+  }
+
+  .logo-mark {
+    height: 22px;
+  }
+
+  .site-nav {
+    gap: 10px;
+  }
+
+  .site-nav a {
+    font-size: 13px;
   }
 }
 
