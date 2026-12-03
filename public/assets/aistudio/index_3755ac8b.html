@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- index.html = the ONE page of the site: 1) slideshow of photos, 2) About, 3) Contact.
+     HTML comments look like this one. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>khalif.arkive – Portrait Photographer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"> <!-- the looks live in style.css -->
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#photos">khalif.arkive</a>
+    <nav>
+      <a href="#photos">Photos</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <!-- Thin line that fills as you scroll down the page. script.js controls it. -->
+  <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+</header>
+
+<main>
+
+  <!-- ============ 1. PHOTOS: the full-screen slideshow ============ -->
+  <section id="photos" class="stage" aria-roledescription="carousel" aria-label="Selected photographs">
+
+    <div class="slides">
+      <!-- ONE <figure> PER PHOTO. Put your 15 strongest photos in the images/ folder, numbered
+           01.jpg, 02.jpg and so on, and keep them in this order. Put your very best photo first.
+
+           The first photo uses src="..." so it loads straight away.
+           All the others use data-src="..." instead. script.js swaps data-src into src just before
+           a photo is needed. This stops the browser from downloading all 15 big photos at once,
+           which would make the page slow.
+
+           alt = describe the photo for people using screen readers.
+           To add a photo: copy a whole <figure>...</figure> block and change the file name.
+           To remove one: delete its block. The counter ("01 / 15") updates by itself. -->
+      <figure class="slide is-active"><img src="images/01.jpg" alt="Photo 01: describe this photo"></figure>
+      <figure class="slide"><img data-src="images01.jpg" alt="Photo 02: describe this photo"></figure>
+      <figure class="slide"><img data-src="images/03.jpg" alt="Photo 03: describe this photo"></figure>
+      <figure class="slide"><img data-src="images/04.jpg" alt="Photo 04: describe this photo"></figure>
+      <figure class="slide"><img data-src="images/05.jpg" alt="Photo 05: describe this photo"></figure>
+      <figure class="slide"><img data-src="images/06.jpg" alt="Photo 06: describe this photo"></figure>
+      <figure class="slide"><img data-src="images/07.jpg" alt="Photo 07: describe this photo"></figure>
+      <figure class="slide"><img data-src="images/08.jpg" alt="Photo 08: describe this photo"></figure>
+      <figure class="slide"><img data-src="images/09.jpg" alt="Photo 09: describe this photo"></figure>
+      <figure class="slide"><img data-src="images/10.jpg" alt="Photo 10: describe this photo"></figure>
+      <figure class="slide"><img data-src="images/11.jpg" alt="Photo 11: describe this photo"></figure>
+      <figure class="slide"><img data-src="images/12.jpg" alt="Photo 12: describe this photo"></figure>
+      <figure class="slide"><img data-src="images/13.jpg" alt="Photo 13: describe this photo"></figure>
+      <figure class="slide"><img data-src="images/14.jpg" alt="Photo 14: describe this photo"></figure>
+      <figure class="slide"><img data-src="images/15.jpg" alt="Photo 15: describe this photo"></figure>
+    </div>
+
+    <!-- The control bar under the photo: counter on the left, buttons on the right.
+         script.js makes these buttons work. type="button" means "just a button, not a form button". -->
+    <div class="controls">
+      <span class="count" id="count">01 / 15</span>
+      <div class="buttons">
+        <button type="button" id="prev" aria-label="Previous photo">←</button>
+        <button type="button" id="toggle" aria-label="Pause slideshow">Pause</button>
+        <button type="button" id="next" aria-label="Next photo">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. ABOUT ============ -->
+  <section id="about">
+    <div class="wrap about">
+      <img src="images/about.jpg" alt="Photo of the photographer" width="1000" height="1000">
+      <div>
+        <h2>About me</h2>
+        <p>I like to take picture</p>
+        <ul class="facts">
+          <li>Based in Kuala Lumpur, available for travel</li>
+          <li>Studio and on-location sessions</li>
+          <li>Edited photos delivered within two weeks</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. CONTACT ============ -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="sub" style="margin-inline:auto">Tell me who the portrait is for and when you need it.</p>
+      <!-- mailto: opens the visitor's email app. Replace with your real address. -->
+      <a class="mail" href="mailto:hello@example.com">khalif.idham.sahar@gmail.com</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 khalif.arkive</footer>
+
+<script src="script.js"></script> <!-- the behaviour (slideshow, progress line); at the end so the page appears first -->
+</body>
+</html>

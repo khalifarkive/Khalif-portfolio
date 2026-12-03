@@ -1,0 +1,6 @@
+{
+  "name": "khalif.arkive – Portrait Photographer",
+  "description": "Low, natural-light portrait photography portfolio by khalif.arkive, based in Kuala Lumpur.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

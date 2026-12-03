@@ -1,0 +1,95 @@
+/* style.css = the looks. A rule is:  selector { property: value; }
+   "." means a class (class="wrap"), "#" means an id (id="bar"). */
+
+/* ---------- COLOURS AND FONTS (change them here, the whole page updates) ---------- */
+:root{
+  --ink:#131B2B;    /* navy background */
+  --stage:#0c1220;  /* slightly darker navy behind the photos */
+  --bone:#CFEAE0;   /* mint-white text */
+  --mute:#9db9bf;   /* dimmer text */
+  --brass:#5B91A3;  /* teal accent */
+  --line:#2F4A63;   /* divider lines */
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Hanken Grotesk",system-ui,sans-serif;
+  --header-h:60px;  /* height of the top bar; the slideshow subtracts it from the screen height */
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); /* clears a phone's notch */
+}
+html{scroll-padding-top:calc(var(--header-h) + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--ink);color:var(--bone);font:400 17px/1.65 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- TOP BAR ---------- */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(19,27,43,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:var(--header-h)}
+.logo{font:500 24px var(--serif);text-decoration:none;letter-spacing:-.01em}
+nav a{margin-left:26px;text-decoration:none;color:var(--mute);font-size:15px}
+nav a:hover{color:var(--bone)}
+/* Scroll progress line along the bottom of the bar. scaleX(0) = empty, scaleX(1) = full.
+   script.js changes the number. transform-origin makes it grow from the left. */
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
+.progress span{display:block;height:100%;background:var(--brass);transform-origin:0 50%;transform:scaleX(0)}
+
+/* ---------- THE SLIDESHOW ---------- */
+/* The stage fills the screen below the top bar.
+   100vh = the full screen height. 100svh is the same but accounts for phone browser toolbars;
+   the first line is a fallback for older browsers, the second overrides it where supported. */
+.stage{position:relative;background:var(--stage);height:calc(100vh - var(--header-h));height:calc(100svh - var(--header-h));min-height:420px}
+/* The slides area fills the stage except for 64px at the bottom, where the controls sit */
+.slides{position:absolute;top:0;left:0;right:0;bottom:64px}
+/* Every slide is stacked in exactly the same spot (position:absolute; inset:0).
+   Only one is visible at a time: the others are invisible (opacity:0).
+   transition fades between them over 0.9 seconds. pointer-events:none lets clicks pass through hidden ones. */
+.slide{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;padding:12px 24px;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.slide.is-active{opacity:1}
+/* object-fit:contain shows the WHOLE photo, never cropped. A portrait photo on a wide screen
+   gets empty space at the sides; switch to "cover" if you prefer photos that fill the screen and crop. */
+.slide img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:2px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+/* The control bar: counter on the left, buttons on the right */
+.controls{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-top:1px solid var(--line)}
+.count{font:300 20px var(--serif);letter-spacing:.04em}
+.buttons{display:flex;gap:10px}
+.buttons button{background:none;border:1px solid var(--line);color:var(--bone);min-width:44px;height:40px;padding:0 14px;font:inherit;font-size:15px;cursor:pointer;border-radius:2px;transition:border-color .2s,color .2s}
+.buttons button:hover{border-color:var(--brass);color:var(--brass)}
+
+/* ---------- SHARED SECTION STYLES ---------- */
+section{padding:88px 0}
+.stage{padding:0} /* the slideshow section needs no extra padding */
+h2{font:300 clamp(34px,5vw,56px)/1.1 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 44px;max-width:52ch}
+
+/* ---------- ABOUT ---------- */
+/* Two columns: photo and text. .8fr and 1.2fr = 0.8 parts and 1.2 parts of the width. */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.about img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:2px;background:#1b2a3d}
+.about p{max-width:56ch}
+.facts{list-style:none;padding:0;margin:28px 0 0;color:var(--mute)}
+.facts li{padding:10px 0;border-top:1px solid var(--line)}
+
+/* ---------- CONTACT AND FOOTER ---------- */
+.contact{border-top:1px solid var(--line);text-align:center}
+.contact h2{margin-bottom:20px}
+.contact a.mail{font:300 clamp(24px,4vw,40px) var(--serif);color:var(--brass);text-decoration:none;border-bottom:1px solid var(--line)}
+footer{padding:32px 0 48px;color:var(--mute);font-size:14px;text-align:center}
+
+/* ---------- PHONES ---------- */
+@media(max-width:800px){
+  .about{grid-template-columns:1fr}
+  section{padding:64px 0}
+  nav a{margin-left:16px}
+  .slide{padding:8px 12px}
+  .controls{padding:0 14px}
+}
+
+/* ---------- ACCESSIBILITY ----------
+   If someone turned on "reduce motion" in their device, remove the fade and the smooth scroll. */
+@media(prefers-reduced-motion:reduce){
+  .slide{transition:none}
+  html{scroll-behavior:auto}
+}
